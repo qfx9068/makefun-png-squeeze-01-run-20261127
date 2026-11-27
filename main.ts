@@ -5,10 +5,10 @@
 //   2. Pick the smallest exact colour representation the PNG spec allows:
 //      grey (type 0), grey+alpha (4), palette (3, with tRNS), RGB (2, with a
 //      tRNS colour key when the only transparency is one colour), or RGBA (6).
-//   3. Filter each row with the filter that minimises the sum of absolute
-//      signed residuals (the PNG spec's minimum-sum heuristic); for multi-byte
-//      pixels also try an all-Paeth variant.
-//   4. Deflate at level 9 and keep the smallest complete PNG.
+//   3. Filter the rows: per-row choice among the five PNG filters by the
+//      minimum-sum, byte-entropy and fewest-distinct-pairs heuristics, plus
+//      fixed-filter variants, all screened by actual deflate runs.
+//   4. Deflate the screened winners at level 9 and keep the smallest PNG.
 // Everything is a pure function of the input bytes, so two runs of the same
 // set produce byte-identical outputs.
 
